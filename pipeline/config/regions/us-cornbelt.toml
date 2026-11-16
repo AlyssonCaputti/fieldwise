@@ -1,0 +1,127 @@
+# Perfil Regional: Corn Belt, EUA (milho/soja → janela de outono e inverno).
+# Tudo o que é regional mora aqui. Os números estão "a validar" com a extensão local.
+
+id = "us-cornbelt"
+name = "Corn Belt, EUA"
+main_crops = ["corn_us", "soybean_us"]
+sowing_lag_days = 2
+harvest_window = ["09-15", "11-20"]
+# Data de colheita que o app mostra primeiro.
+default_harvest = "10-15"
+next_main_sowing = "05-01"
+default_elevation_m = 330.0
+currency = "US$"
+sources = [
+  "Iowa State University Extension, cereal rye cover crop guide (CROP 3158)",
+  "Midwest Cover Crops Council (MCCC), Cover Crop Decision Tool",
+  "Hessian fly-free dates: ISU ICM (2017) e Practical Farmers of Iowa (2025)",
+  "Preços e produtividades de referência: USDA NASS, ordem de grandeza",
+]
+
+[key_pest]
+name = "larva-alfinete do milho (Diabrotica, corn rootworm)"
+note = "A rotação milho↔soja já quebra o ciclo na maior parte do Corn Belt; o trigo de inverno vira uma 3ª cultura e ajuda contra a variante adaptada à rotação. O centeio não quebra o ciclo."
+source = "Iowa State University, Corn Rootworm Management (ICM); Gray et al. (2009), Annu. Rev. Entomol. 54"
+breaks = { winter_wheat = "parcial" }
+
+[thresholds]
+severe_water_ratio = 0.6
+# Subi de 0,5: geada no enchimento ou seca severa levam quase toda a receita (a validar).
+failure_loss_fraction = 0.8
+erosive_rain_mm = 12.7
+# Opção com chance de evento acima disso não lidera a prioridade renda (corte estilo ZARC, a validar).
+max_event_risk = 0.40
+
+[priority_weights.risk]
+water = 0.35
+thermal = 0.35
+soil = 0.15
+pest = 0.10
+income = 0.05
+
+[priority_weights.soil]
+water = 0.15
+thermal = 0.15
+soil = 0.45
+pest = 0.15
+income = 0.10
+
+[priority_weights.income]
+water = 0.20
+thermal = 0.20
+soil = 0.10
+pest = 0.05
+income = 0.45
+
+[[window_options]]
+id = "cereal_rye"
+crop = "cereal_rye"
+kind = "cover"
+name_en = "Cereal rye cover crop"
+name_es = "Centeno de cobertura"
+name = "Centeio de cobertura"
+requires = ["small_grain_drill"]
+economics = { yield_t_ha = 0.0, price_per_t = 0.0, cost_per_ha = 100.0 }
+local_review = [
+  "Terminar o centeio 10–14 dias antes do milho seguinte (alelopatia e N imobilizado).",
+  "Regras de prazo de semeadura do programa de incentivo (NRCS/IDALS) do seu condado.",
+]
+
+[[window_options]]
+id = "winter_wheat"
+crop = "winter_wheat"
+kind = "cash"
+name_en = "Winter wheat"
+name_es = "Trigo de invierno"
+name = "Trigo de inverno"
+# Data livre da mosca-de-hesse no centro de Iowa (~20–24/set).
+earliest_sowing = "09-22"
+requires = ["small_grain_drill"]
+economics = { yield_t_ha = 4.0, price_per_t = 200.0, cost_per_ha = 650.0 }
+local_review = [
+  "O trigo empurra a soja seguinte para safrinha (double crop) ou para o ano seguinte.",
+  "Comprador e armazenagem de trigo na região.",
+]
+
+[[window_options]]
+id = "fallow"
+crop = "fallow"
+kind = "fallow"
+name_en = "Winter fallow"
+name_es = "Barbecho invernal"
+name = "Pousio no inverno"
+requires = []
+economics = { yield_t_ha = 0.0, price_per_t = 0.0, cost_per_ha = 0.0 }
+local_review = [
+  "Solo descoberto no inverno e na primavera: avaliar a erosão em áreas declivosas.",
+]
+
+[[strategies]]
+id = "current"
+name = "Milho ↔ soja com pousio no inverno (atual)"
+name_en = "Corn ↔ soybean with winter fallow (current)"
+name_es = "Maíz ↔ soja con barbecho invernal (actual)"
+sequence = ["corn_us", "soybean_us", "fallow"]
+window_option = "fallow"
+is_current = true
+rationale = "É a rotação dominante em Iowa: simples, sem custo extra no outono."
+
+[[strategies]]
+id = "corn_soy_rye"
+name = "Milho ↔ soja + centeio de cobertura"
+name_en = "Corn ↔ soybean + cereal rye cover"
+name_es = "Maíz ↔ soja + centeno de cobertura"
+sequence = ["corn_us", "soybean_us", "cereal_rye"]
+window_option = "cereal_rye"
+is_current = false
+rationale = "Cobre o solo no inverno e na primavera com custo baixo."
+
+[[strategies]]
+id = "corn_soy_wheat"
+name = "Milho → soja → trigo de inverno"
+name_en = "Corn → soybean → winter wheat"
+name_es = "Maíz → soja → trigo de invierno"
+sequence = ["corn_us", "soybean_us", "winter_wheat"]
+window_option = "winter_wheat"
+is_current = false
+rationale = "Uma 3ª cultura com renda que diversifica a rotação."

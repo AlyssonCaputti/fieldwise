@@ -1,0 +1,159 @@
+# Perfil Regional: Paraná, Brasil (soja → janela de 2ª safra).
+# Tudo o que é regional mora aqui. Os números estão "a validar" com um agrônomo local.
+
+id = "br-parana"
+name = "Paraná, Brasil"
+main_crops = ["soybean"]
+sowing_lag_days = 2
+# Faixa de datas de colheita da soja que eu varro pra achar o Ponto de Virada.
+harvest_window = ["02-01", "04-15"]
+# A próxima soja entra depois do vazio sanitário (no PR vai até 10/set).
+# Data de colheita que o app mostra primeiro.
+default_harvest = "03-05"
+next_main_sowing = "09-20"
+default_elevation_m = 780.0
+currency = "R$"
+sources = [
+  "ZARC milho 2ª safra PR: Portaria SPA/MAPA nº 393/2025 (critérios) e nº 354/2019 (janelas por município)",
+  "Vazio sanitário da soja no PR: ADAPAR",
+  "Preços e produtividades de referência: CONAB, safra 2024/25 (ordem de grandeza)",
+]
+
+[key_pest]
+name = "cigarrinha-do-milho (Dalbulus maidis) e enfezamentos"
+note = "Milho atrás de milho mantém a cigarrinha. Trigo e aveia + nabo quebram a ponte verde; a braquiária ajuda pouco."
+source = "Embrapa Milho e Sorgo, Circular Técnica sobre manejo da cigarrinha-do-milho (2021)"
+breaks = { wheat = "sim", oat_radish = "sim", corn_brachiaria = "parcial" }
+
+[thresholds]
+# Razão ETa/ETc na fase crítica abaixo disso = déficit severo (equivale ao ISNA 0,5–0,6 do ZARC).
+severe_water_ratio = 0.6
+# Num ano com evento (geada, calor ou déficit severo) eu assumo perda desta fração da receita.
+# Subi de 0,5: geada no enchimento ou seca severa levam quase toda a receita (a validar).
+failure_loss_fraction = 0.8
+# Chuva diária a partir disso conta como erosiva (critério de Wischmeier: 12,7 mm).
+erosive_rain_mm = 12.7
+# Opção com chance de evento acima disso não lidera a prioridade renda (corte estilo ZARC, a validar).
+max_event_risk = 0.40
+
+[priority_weights.risk]
+water = 0.35
+thermal = 0.35
+soil = 0.15
+pest = 0.10
+income = 0.05
+
+[priority_weights.soil]
+water = 0.15
+thermal = 0.15
+soil = 0.45
+pest = 0.15
+income = 0.10
+
+[priority_weights.income]
+water = 0.20
+thermal = 0.20
+soil = 0.10
+pest = 0.05
+income = 0.45
+
+[[window_options]]
+id = "corn_safrinha"
+crop = "corn_safrinha"
+kind = "cash"
+name_en = "Second-crop corn"
+name_es = "Maíz de segunda (safrinha)"
+name = "Milho safrinha"
+requires = ["corn_planter"]
+economics = { yield_t_ha = 5.5, price_per_t = 1000.0, cost_per_ha = 3800.0 }
+local_review = [
+  "Confirmar a janela do ZARC para o seu solo e o grupo de ciclo do híbrido (o seguro depende disso).",
+  "Pressão de cigarrinha e enfezamento na sua região nesta safra.",
+]
+
+[[window_options]]
+id = "corn_brachiaria"
+crop = "corn_brachiaria"
+kind = "mixed"
+name_en = "Corn + brachiaria grass"
+name_es = "Maíz + braquiaria"
+name = "Milho + braquiária"
+requires = ["corn_planter"]
+economics = { yield_t_ha = 5.3, price_per_t = 1000.0, cost_per_ha = 4000.0 }
+local_review = [
+  "Dose de herbicida para segurar a braquiária sem derrubar o milho.",
+  "Dessecação da braquiária antes da soja: planejar com o agrônomo.",
+]
+
+[[window_options]]
+id = "wheat"
+crop = "wheat"
+kind = "cash"
+name_en = "Wheat"
+name_es = "Trigo"
+name = "Trigo"
+# Trigo semeado antes de abril espiga no calor; eu espero o início da janela usual do oeste do PR.
+earliest_sowing = "04-01"
+requires = ["small_grain_drill"]
+economics = { yield_t_ha = 3.0, price_per_t = 1300.0, cost_per_ha = 3300.0 }
+local_review = [
+  "Brusone e chuva na colheita do trigo não entram no modelo.",
+  "Confirmar a janela do ZARC do trigo para o município.",
+]
+
+[[window_options]]
+id = "oat_radish"
+crop = "oat_radish"
+kind = "cover"
+name_en = "Oat + radish (cover crop)"
+name_es = "Avena + nabo (cobertura)"
+name = "Aveia + nabo (cobertura)"
+# Aveia-preta + nabo semeados em fevereiro sofrem com o calor; eu espero março (a validar).
+# Fonte: Embrapa Trigo / IAPAR, recomendações de semeadura de aveia-preta no PR (~março a junho).
+earliest_sowing = "03-01"
+requires = ["small_grain_drill"]
+economics = { yield_t_ha = 0.0, price_per_t = 0.0, cost_per_ha = 450.0 }
+local_review = [
+  "Disponibilidade e qualidade da semente de aveia-preta e nabo.",
+  "Momento de rolar ou dessecar antes da soja.",
+]
+
+[[strategies]]
+id = "current"
+name = "Soja → milho safrinha (atual)"
+name_en = "Soybean → second-crop corn (current)"
+name_es = "Soja → maíz safrinha (actual)"
+sequence = ["soybean", "corn_safrinha"]
+window_option = "corn_safrinha"
+is_current = true
+rationale = "É a rotação mais comum no oeste do Paraná e gera a segunda renda do ano."
+
+[[strategies]]
+id = "soy_corn_brachiaria"
+name = "Soja → milho + braquiária"
+name_en = "Soybean → corn + brachiaria"
+name_es = "Soja → maíz + braquiaria"
+sequence = ["soybean", "corn_brachiaria"]
+window_option = "corn_brachiaria"
+is_current = false
+rationale = "Mantém a renda do milho e deixa o solo coberto até a próxima soja."
+
+[[strategies]]
+id = "soy_wheat"
+name = "Soja → trigo"
+name_en = "Soybean → wheat"
+name_es = "Soja → trigo"
+sequence = ["soybean", "wheat"]
+window_option = "wheat"
+is_current = false
+rationale = "Cultura de inverno com renda que quebra o ciclo da cigarrinha."
+
+[[strategies]]
+id = "soy_oat_radish"
+name = "Soja → aveia + nabo"
+name_en = "Soybean → oat + radish"
+name_es = "Soja → avena + nabo"
+sequence = ["soybean", "oat_radish"]
+window_option = "oat_radish"
+is_current = false
+rationale = "Cobertura barata e de baixo risco quando a janela do milho já passou."

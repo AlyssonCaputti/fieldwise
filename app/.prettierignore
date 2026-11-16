@@ -1,0 +1,5 @@
+.next
+node_modules
+public/data
+scripts/mock
+package-lock.json

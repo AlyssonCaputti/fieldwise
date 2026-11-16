@@ -1,0 +1,230 @@
+# Parâmetros agronômicos por cultura. O motor não tem nenhum desses números no código.
+# Todos estão com status "a validar": são valores de literatura, ainda sem revisão de um agrônomo local.
+#
+# Campos:
+#   kc_ini / kc_mid / kc_end      coeficiente de cultura simples (FAO-56, Tabela 12)
+#   stages_days                   [inicial, desenvolvimento, meio, final] em dias (FAO-56, Tabela 11)
+#   root_depth_m                  [na semeadura, máxima] em metros (FAO-56, Tabela 22)
+#   depletion_fraction            p: fração da água disponível que a cultura usa sem estresse (FAO-56, Tabela 22)
+#   water_critical_stage          fase em que o déficit hídrico mais derruba a produção ("" = nenhuma)
+#   thermal_sensitive_stages      fases em que geada ou calor contam como evento
+#   thermal_window_days           [início, fim) em dias após semear; quando existe, vale no lugar das fases
+#   frost_threshold_c             Tmin a 2 m (°C) que conta como geada na fase sensível (omitido = tolera)
+#   heat_threshold_c              Tmax a 2 m (°C) que conta como calor na fase sensível (omitido = não avalia)
+#   establishment                 graus-dia (°C·dia) que a cultura precisa logo após semear para se estabelecer
+#   max_canopy_cover              fração do solo coberta pela cultura no auge (0–1, estimada a partir da FAO-56 eq. 76)
+#   canopy_thermal                cobertura cresce por graus-dia até o máximo (culturas com dormência no inverno)
+#   residue_t_ha                  palhada de referência deixada no solo (t/ha de matéria seca)
+#   n_fixation_kg_ha              N fixado biologicamente (kg/ha)
+#   cover_persists_after_cycle    a cobertura viva continua depois do ciclo (ex.: braquiária, centeio no inverno)
+
+[[crop]]
+id = "soybean"
+name = "Soja"
+kind = "main"
+kc_ini = 0.40
+kc_mid = 1.15
+kc_end = 0.50
+stages_days = [20, 30, 60, 25]
+root_depth_m = [0.15, 1.0]
+depletion_fraction = 0.50
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+heat_threshold_c = 35.0
+max_canopy_cover = 0.95
+residue_t_ha = 2.5
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "FAO-56 (Allen et al., 1998) Tab. 11/12/22; palhada: Embrapa Soja, Sistemas de Produção 17 (2020)"
+status = "a validar"
+
+[[crop]]
+id = "corn_safrinha"
+name = "Milho safrinha"
+kind = "cash"
+kc_ini = 0.30
+kc_mid = 1.20
+kc_end = 0.35
+stages_days = [25, 40, 45, 30]
+root_depth_m = [0.15, 1.2]
+depletion_fraction = 0.55
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+# O ZARC (Port. SPA/MAPA 393/2025) usa Tmin ≤ 2 °C como geada para o milho 2ª safra.
+frost_threshold_c = 2.0
+heat_threshold_c = 35.0
+max_canopy_cover = 0.90
+residue_t_ha = 6.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "FAO-56 (Allen et al., 1998) Tab. 11 (milho grão, 140 d), 12, 22; geada: ZARC Port. SPA/MAPA 393/2025; palhada: Embrapa Milho e Sorgo"
+status = "a validar"
+
+[[crop]]
+id = "corn_brachiaria"
+name = "Milho + braquiária"
+kind = "cash"
+kc_ini = 0.30
+kc_mid = 1.25
+kc_end = 0.60
+stages_days = [25, 40, 45, 30]
+root_depth_m = [0.15, 1.2]
+depletion_fraction = 0.55
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+frost_threshold_c = 2.0
+heat_threshold_c = 35.0
+max_canopy_cover = 0.95
+residue_t_ha = 10.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = true
+source = "FAO-56 (milho grão) + Embrapa, Sistema Santa Fé / consórcio milho-braquiária (Ceccon et al., 2013); Kc mid/end ajustado por mim (+0,05/+0,25) pela braquiária"
+status = "a validar"
+
+[[crop]]
+id = "wheat"
+name = "Trigo"
+kind = "cash"
+kc_ini = 0.30
+kc_mid = 1.15
+kc_end = 0.30
+stages_days = [20, 25, 60, 30]
+root_depth_m = [0.15, 1.2]
+depletion_fraction = 0.55
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+# Geada só pesa no espigamento/floração (~75–100 dias no PR); no vegetativo o trigo aguenta.
+thermal_window_days = [75, 100]
+frost_threshold_c = 2.0
+heat_threshold_c = 32.0
+max_canopy_cover = 0.85
+residue_t_ha = 4.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "FAO-56 Tab. 11/12/22 (trigo de primavera); geada/calor no espigamento: Embrapa Trigo, Informações técnicas para trigo e triticale (RCBPTT)"
+status = "a validar"
+
+[[crop]]
+id = "oat_radish"
+name = "Aveia + nabo (cobertura)"
+kind = "cover"
+kc_ini = 0.30
+kc_mid = 1.10
+kc_end = 0.30
+stages_days = [15, 25, 45, 15]
+root_depth_m = [0.15, 1.0]
+depletion_fraction = 0.55
+water_critical_stage = "initial"
+thermal_sensitive_stages = []
+max_canopy_cover = 0.90
+residue_t_ha = 5.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = true
+source = "FAO-56 Tab. 12 (aveia); biomassa: Embrapa Trigo / IAPAR, plantas de cobertura de inverno (aveia-preta + nabo-forrageiro)"
+status = "a validar"
+
+[[crop]]
+id = "corn_us"
+name = "Milho (EUA)"
+kind = "main"
+kc_ini = 0.30
+kc_mid = 1.20
+kc_end = 0.35
+stages_days = [30, 40, 50, 30]
+root_depth_m = [0.15, 1.5]
+depletion_fraction = 0.55
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+heat_threshold_c = 35.0
+max_canopy_cover = 0.90
+residue_t_ha = 8.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "FAO-56 Tab. 11 (milho grão, Idaho/EUA 150 d), 12, 22"
+status = "a validar"
+
+[[crop]]
+id = "soybean_us"
+name = "Soja (EUA)"
+kind = "main"
+kc_ini = 0.40
+kc_mid = 1.15
+kc_end = 0.50
+stages_days = [20, 25, 75, 30]
+root_depth_m = [0.15, 1.0]
+depletion_fraction = 0.50
+water_critical_stage = "mid"
+thermal_sensitive_stages = ["mid"]
+heat_threshold_c = 35.0
+max_canopy_cover = 0.95
+residue_t_ha = 3.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "FAO-56 Tab. 11 (soja, centro dos EUA 150 d), 12, 22"
+status = "a validar"
+
+[[crop]]
+id = "cereal_rye"
+name = "Centeio de cobertura"
+kind = "cover"
+kc_ini = 0.40
+kc_mid = 1.15
+kc_end = 0.30
+stages_days = [30, 140, 30, 10]
+root_depth_m = [0.10, 1.0]
+depletion_fraction = 0.55
+water_critical_stage = "initial"
+thermal_sensitive_stages = []
+max_canopy_cover = 0.80
+# Com dormência, a cobertura cresce por graus-dia, não por dias.
+canopy_thermal = { full_cover_gdd_c_day = 700.0, base_temp_c = 0.0 }
+residue_t_ha = 3.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = true
+# Baixei de 250 para 150 °C·dia (base 0 °C): emergência + 1 folha já seguram o solo e o centeio vive
+# até o fim de outubro em Iowa (MCCC e ISU, a validar). O motor com 250 era 1–2 semanas conservador.
+establishment = { min_gdd_c_day = 150.0, base_temp_c = 0.0, deadline_days = 60 }
+source = "FAO-56 Tab. 11/12 (trigo de inverno com dormência, centro dos EUA); graus-dia: Klepper et al. (1982) filocrono de cereais de inverno; MCCC Cereal Rye Cover Crop Fact Sheet"
+status = "a validar"
+
+[[crop]]
+id = "winter_wheat"
+name = "Trigo de inverno"
+kind = "cash"
+kc_ini = 0.40
+kc_mid = 1.15
+kc_end = 0.30
+stages_days = [30, 140, 40, 30]
+root_depth_m = [0.15, 1.5]
+depletion_fraction = 0.55
+water_critical_stage = "mid"
+# No inverno o estágio por dias não funciona (dormência), então aqui eu só avalio o estabelecimento.
+thermal_sensitive_stages = []
+max_canopy_cover = 0.80
+canopy_thermal = { full_cover_gdd_c_day = 800.0, base_temp_c = 0.0 }
+residue_t_ha = 4.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = true
+# Para sobreviver ao inverno, o trigo precisa perfilhar antes do frio (~400 °C·dia, base 0 °C).
+establishment = { min_gdd_c_day = 400.0, base_temp_c = 0.0, deadline_days = 60 }
+source = "FAO-56 Tab. 11 (trigo de inverno, centro dos EUA 240 d), 12, 22; perfilhamento antes do inverno: extensão de Kansas State/Purdue (winter wheat fall growth)"
+status = "a validar"
+
+[[crop]]
+id = "fallow"
+name = "Pousio"
+kind = "fallow"
+kc_ini = 0.30
+kc_mid = 0.30
+kc_end = 0.30
+stages_days = [1, 1, 1, 1]
+root_depth_m = [0.10, 0.10]
+depletion_fraction = 0.50
+water_critical_stage = ""
+thermal_sensitive_stages = []
+max_canopy_cover = 0.00
+residue_t_ha = 0.0
+n_fixation_kg_ha = 0.0
+cover_persists_after_cycle = false
+source = "Sem cultura: solo descoberto entre as safras (só a palhada da cultura principal)"
+status = "a validar"

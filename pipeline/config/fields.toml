@@ -1,0 +1,24 @@
+# Talhões do FIELDWISE. Para um talhão novo, é só adicionar um bloco [[field]].
+# status: "candidato" (coordenada ainda não conferida no mapa de culturas) ou "validado".
+
+# Validado em 15/11/2026: aqui eu movi o ponto antigo (-24.86, -53.62), que era pixel misto com
+# mata ciliar (NDVI nunca < 0,47 desde 2000), para uma lavoura a ~14 km de Cascavel, a NE.
+# Evidência (MODIS MOD13Q1, pixel de 250 m e os 8 vizinhos, todos iguais): em 2024 e 2025 o NDVI
+# cai abaixo de 0,35 duas vezes por ano (colheita da soja e da safrinha) e passa de 0,75 no pico.
+[[field]]
+id = "cascavel-br"
+name = "Cascavel, PR, Brasil"
+lat = -24.8531
+lon = -53.3617
+region = "br-parana"
+status = "validado"
+
+# Validado em 15/11/2026: USDA CDL mostra milho e soja alternando em 7 de 7 anos (2019–2025)
+# no ponto.
+[[field]]
+id = "iowa-us"
+name = "Boone County, Iowa, USA"
+lat = 42.00
+lon = -93.75
+region = "us-cornbelt"
+status = "validado"

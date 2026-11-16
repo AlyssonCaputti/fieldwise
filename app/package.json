@@ -1,0 +1,46 @@
+{
+  "name": "fieldwise-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watchAll --runInBand --verbose",
+    "lint": "npm run lint:prettier:check && npm run lint:eslint:check",
+    "lint:prettier:check": "prettier --check .",
+    "lint:prettier:fix": "prettier --write .",
+    "lint:eslint:check": "eslint . --max-warnings 0",
+    "lint:eslint:fix": "eslint --fix .",
+    "mock:generate": "node scripts/generate-mock.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "lucide-react": "^1.73.0",
+    "maplibre-gl": "^6.18.0",
+    "next": "^16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jest": "^29.17.1",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "tailwindcss": "4.3.3",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5"
+  }
+}
