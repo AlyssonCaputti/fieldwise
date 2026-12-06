@@ -30,7 +30,7 @@ Regras de gravação: use português na interface (a aba Analista ainda mistura 
 
 ## Project (link público do projeto)
 
-[cole aqui o link do repositório público no GitHub, por exemplo https://github.com/SEU_USUARIO/fieldwise]
+https://github.com/AlyssonCaputti/fieldwise
 
 ## Project Details
 
